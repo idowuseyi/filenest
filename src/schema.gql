@@ -1,0 +1,78 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type FileUpload {
+  id: ID!
+  filename: String!
+  mimetype: String!
+  size: Float!
+  storagePath: String!
+  createdAt: DateTime!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type User {
+  id: ID!
+  email: String!
+}
+
+type AuthResponse {
+  access_token: String!
+}
+
+type UploadMetrics {
+  totalFiles: Float!
+  totalStorage: Float!
+  uploadsPerDay: JSON!
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON
+
+type Query {
+  me: User!
+  users: [User!]!
+  user(id: String!): User!
+  myFiles(limit: Int = 10, offset: Int = 0): [FileUpload!]!
+  myUploadMetrics: UploadMetrics!
+}
+
+type Mutation {
+  updateUser(updateUserInput: UpdateUserInput!): User!
+  removeUser(id: String!): User!
+  signup(signupInput: SignupInput!): AuthResponse!
+  login(loginInput: LoginInput!): AuthResponse!
+  logout: Boolean!
+  uploadFile(file: Upload!): FileUpload!
+}
+
+input UpdateUserInput {
+  name: String
+  email: String
+  password: String
+  id: String!
+}
+
+input SignupInput {
+  email: String!
+  password: String!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+"""The `Upload` scalar type represents a file upload."""
+scalar Upload
+
+type Subscription {
+  fileUploaded: FileUpload!
+}
