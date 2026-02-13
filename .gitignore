@@ -47,7 +47,7 @@ lerna-debug.log*
 .tmp
 DEPLOYMENT.md
 DOCKER.md
-QUICKSTART_DOCKER.md
+QUICKSTART-DOCKER.md
 
 # Runtime data
 pids
